@@ -56,7 +56,7 @@ MonPartyData:
 	dn SPRITE_BLOB, SPRITE_BLOB             ;Koffing/Weezing
 	dn SPRITE_QUADRUPED, SPRITE_MON         ;Rhyhorn/Rhydon
 	dn SPRITE_FAIRY, SPRITE_GRASS           ;Chansey/Tangela
-	dn SPRITE_MON, SPRITE_SNAKE             ;Kangaskhan/Horsea
+	dn SPRITE_MON, SPRITE_WATER             ;Kangaskhan/Horsea
 	dn SPRITE_SNAKE, SPRITE_WATER           ;Seadra/Goldeen
 	dn SPRITE_WATER, SPRITE_HELIX           ;Seaking/Staryu
 	dn SPRITE_HELIX, SPRITE_MON             ;Starmie/Mr.Mime
