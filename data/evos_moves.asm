@@ -225,7 +225,7 @@ NidoranMEvosMoves:
 	db 14, POISON_STING
 	db 21, FOCUS_ENERGY
 	db 29, FURY_ATTACK
-	db 36, HORN_DRILL
+	db 36, PIN_MISSILE
 	db 43, DOUBLE_KICK
 	db 0
 
@@ -361,7 +361,7 @@ NidoranFEvosMoves:
 	db 14, POISON_STING
 	db 21, TAIL_WHIP
 	db 29, BITE
-	db 36, FURY_SWIPES
+	db 36, PIN_MISSILE
 	db 43, DOUBLE_KICK
 	db 0
 
@@ -703,6 +703,7 @@ ArbokEvosMoves:
 ; Learnset
 	db 10, POISON_STING
 	db 17, BITE
+	db 22, PIN_MISSILE
 	db 27, GLARE
 	db 36, SCREECH
 	db 47, ACID
@@ -1200,6 +1201,7 @@ SandslashEvosMoves:
 ; Learnset
 	db 10, SAND_ATTACK
 	db 17, SLASH
+	db 22, PIN_MISSILE
 	db 27, POISON_STING
 	db 36, SWIFT
 	db 47, DIG
@@ -1904,7 +1906,7 @@ NidorinoEvosMoves:
 	db 14, POISON_STING
 	db 23, FOCUS_ENERGY
 	db 32, FURY_ATTACK
-	db 41, HORN_DRILL
+	db 41, PIN_MISSILE
 	db 50, DOUBLE_KICK
 	db 0
 
@@ -1917,7 +1919,7 @@ NidorinaEvosMoves:
 	db 14, POISON_STING
 	db 23, TAIL_WHIP
 	db 32, BITE
-	db 41, FURY_SWIPES
+	db 41, PIN_MISSILE
 	db 50, DOUBLE_KICK
 	db 0
 
