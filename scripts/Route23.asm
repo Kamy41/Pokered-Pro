@@ -98,10 +98,10 @@ VolcanoBadgeText:
 	db "VOLCANOBADGE@"
 
 MarshBadgeText:
-	db "MARSHBADGE@"
+	db "GOLDBADGE@"
 
 SoulBadgeText:
-	db "SOULBADGE@"
+	db "PINKBADGE@"
 
 RainbowBadgeText:
 	db "RAINBOWBADGE@"

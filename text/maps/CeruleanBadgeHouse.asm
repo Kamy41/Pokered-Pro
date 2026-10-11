@@ -27,10 +27,6 @@ _CeruleanHouse2Text_74e96::
 	text "The ATTACK of all"
 	line "#MON increases"
 	cont "a little bit."
-
-	para "It also lets you"
-	line "use FLASH any"
-	cont "time you desire."
 	prompt
 
 _CeruleanHouse2Text_74e9b::
@@ -51,8 +47,8 @@ _CeruleanHouse2Text_74ea0::
 	cont "a little bit."
 
 	para "It also lets you"
-	line "use FLY outside"
-	cont "of battle."
+	line "use FLASH any"
+	cont "time you desire."
 	prompt
 
 _CeruleanHouse2Text_74ea5::
@@ -83,6 +79,10 @@ _CeruleanHouse2Text_74eaf::
 
 	para "Any higher, they"
 	line "become unruly!"
+
+	para "It also lets you"
+	line "use FLY outside"
+	cont "of battle."
 	prompt
 
 _CeruleanHouse2Text_74eb4::

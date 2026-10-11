@@ -15,8 +15,8 @@ _VermilionGymText_5cb77::
 	line "cranks up your"
 	cont "#MON's DEFENSE!"
 
-	para "It also lets your"
-	line "#MON FLY any"
+	para "It also lets you"
+	line "use FLASH any"
 	cont "time, kid!"
 
 	para "You're special,"

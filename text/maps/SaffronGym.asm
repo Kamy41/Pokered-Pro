@@ -27,7 +27,7 @@ _SaffronGymText_5d167::
 	cont "to win!"
 
 	para "You earned the"
-	line "MARSHBADGE!@@"
+	line "GOLDBADGE!@@"
 
 _SaffronGymText_5d16e::
 	text "Everyone has"
@@ -37,7 +37,7 @@ _SaffronGymText_5d16e::
 	done
 
 _SaffronGymText_5d173::
-	text "The MARSHBADGE"
+	text "The GOLDBADGE"
 	line "makes #MON up"
 	cont "to L70 obey you!"
 
@@ -49,6 +49,10 @@ _SaffronGymText_5d173::
 	para "Just don't raise"
 	line "your #MON too"
 	cont "much!"
+
+	para "It also lets you"
+	line "use FLY outside"
+	cont "of battle."
 
 	para "Wait, please take"
 	line "this TM with you!"

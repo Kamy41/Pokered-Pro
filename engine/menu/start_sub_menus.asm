@@ -130,7 +130,7 @@ StartMenu_Pokemon:
 	dw .teleport
 	dw .softboiled
 .fly
-	bit 2, a ; does the player have the Thunder Badge?
+	bit 5, a ; does the player have the Marsh Badge?
 	jp z, .newBadgeRequired
 	call CheckIfInOutsideMap
 	jr z, .canFly
@@ -181,7 +181,7 @@ StartMenu_Pokemon:
 	call GBPalWhiteOutWithDelay3
 	jp .goBackToMap
 .flash
-	bit 0, a ; does the player have the Boulder Badge?
+	bit 2, a ; does the player have the Thunder Badge?
 	jp z, .newBadgeRequired
 	xor a
 	ld [wMapPalOffset], a
