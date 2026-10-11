@@ -17,7 +17,7 @@ Route16_Object:
 	sign 5, 17, 9 ; Route16Text9
 
 	db 7 ; objects
-	object SPRITE_BIKER, 17, 12, STAY, LEFT, 1, OPP_BIKER, 5
+	object SPRITE_BIKER, 16, 12, STAY, LEFT, 1, OPP_BIKER, 5
 	object SPRITE_BIKER, 14, 13, STAY, RIGHT, 2, OPP_CUE_BALL, 1
 	object SPRITE_BIKER, 11, 12, STAY, UP, 3, OPP_CUE_BALL, 2
 	object SPRITE_BIKER, 9, 11, STAY, LEFT, 4, OPP_BIKER, 6

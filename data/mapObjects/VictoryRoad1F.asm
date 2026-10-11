@@ -9,7 +9,7 @@ VictoryRoad1F_Object:
 	db 0 ; signs
 
 	db 7 ; objects
-	object SPRITE_LASS, 7, 5, STAY, RIGHT, 1, OPP_COOLTRAINER_F, 5
+	object SPRITE_LASS, 7, 4, STAY, DOWN, 1, OPP_COOLTRAINER_F, 5
 	object SPRITE_BLACK_HAIR_BOY_1, 3, 2, STAY, DOWN, 2, OPP_COOLTRAINER_M, 5
 	object SPRITE_BALL, 11, 0, STAY, NONE, 3, TM_43
 	object SPRITE_BALL, 9, 2, STAY, NONE, 4, RARE_CANDY
