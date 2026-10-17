@@ -5820,10 +5820,13 @@ MoveHitTest:
 	ld a, [wEnemyMoveAccuracy]
 	ld b, a
 .doAccuracyCheck
-; if the random number generated is greater than or equal to the scaled accuracy, the move misses
-; note that this means that even the highest accuracy is still just a 255/256 chance, not 100%
+; the move hits if the random number is less than or equal to the scaled accuracy.
+; the "or equal" part is a fix: vanilla compared strictly, so even $ff (100%)
+; accuracy still missed one roll in 256. it also brings every other accuracy
+; closer to its nominal percentage, since the hit chance is now (b + 1) / 256.
 	call BattleRandom
 	cp b
+	ret z ; a == b is a hit, so $ff accuracy can never miss
 	jr nc, .moveMissed
 	ret
 .moveMissed
