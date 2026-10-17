@@ -1,5 +1,5 @@
 db DEX_DUGTRIO ; pokedex id
-db 35 ; base hp
+db 45 ; base hp
 db 80 ; base attack
 db 50 ; base defense
 db 120 ; base speed
