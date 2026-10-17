@@ -7700,8 +7700,10 @@ PoisonEffect:
 	ld a, [de]
 	cp POISON_EFFECT
 	jr z, .regularPoisonEffect
+	call GetSecondaryStatusAnimType
+	ld [wAnimationType], a
 	ld a, b
-	call PlayBattleAnimation2
+	call PlayBattleAnimation
 	jp PrintText
 .regularPoisonEffect
 	call PlayCurrentMoveAnimation2
@@ -7758,6 +7760,24 @@ GetSecondaryStatusAnim:
 	ld a, ANIM_A9
 	ret nz
 	ld a, ANIM_C7BIS
+	ret
+
+; Tipo di animazione per lo status secondario: equivale a PlayBattleAnimation2
+; ($6 turno giocatore / $3 turno nemico) tranne per il veleno inflitto dal giocatore
+; su non-SGB, dove torna 0. Con tipo 0 PlayApplyingAttackAnimation esce subito e non
+; appende la scossa lenta (ShakeScreenHorizontallySlow2), allineando il veleno a
+; bruciatura/paralisi/gelo. Sta qui fuori per non allungare PoisonEffect, dove i jr
+; verso .noEffect sono al limite dei 127 byte. Ritorna il tipo in a.
+GetSecondaryStatusAnimType:
+	ld a, [H_WHOSETURN]
+	and a
+	ld a, $3
+	ret nz
+	ld a, [wOnSGB]
+	and a
+	ld a, $6
+	ret nz
+	xor a
 	ret
 
 FreezeBurnParalyzeEffect:
