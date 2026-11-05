@@ -289,7 +289,7 @@ SlowbroEvosMoves:
 
 IvysaurEvosMoves:
 ; Evolutions
-	db EV_LEVEL, 32, VENUSAUR
+	db EV_LEVEL, 36, VENUSAUR
 	db 0
 ; Learnset
 	db 8, LEECH_SEED
@@ -297,8 +297,7 @@ IvysaurEvosMoves:
 	db 22, POISONPOWDER
 	db 30, RAZOR_LEAF
 	db 38, GROWTH
-	db 46, SLEEP_POWDER
-	db 54, SOLARBEAM
+	db 46, SOLARBEAM
 	db 0
 
 ExeggutorEvosMoves:
@@ -506,8 +505,9 @@ BlastoiseEvosMoves:
 ; Learnset
 	db 8, BUBBLE
 	db 15, WATER_GUN
-	db 24, BITE
-	db 31, WITHDRAW
+	db 24, WITHDRAW
+	db 31, BITE
+	db 36, DOUBLE_EDGE
 	db 42, SKULL_BASH
 	db 52, HYDRO_PUMP
 	db 0
@@ -1766,8 +1766,7 @@ BulbasaurEvosMoves:
 	db 20, POISONPOWDER
 	db 27, RAZOR_LEAF
 	db 34, GROWTH
-	db 41, SLEEP_POWDER
-	db 48, SOLARBEAM
+	db 41, SOLARBEAM
 	db 0
 
 VenusaurEvosMoves:
@@ -1778,9 +1777,9 @@ VenusaurEvosMoves:
 	db 13, VINE_WHIP
 	db 22, POISONPOWDER
 	db 30, RAZOR_LEAF
+	db 36, PETAL_DANCE
 	db 43, GROWTH
-	db 55, SLEEP_POWDER
-	db 65, SOLARBEAM
+	db 55, SOLARBEAM
 	db 0
 
 TentacruelEvosMoves:
@@ -1997,8 +1996,8 @@ CharmanderEvosMoves:
 	db 15, LEER
 	db 22, RAGE
 	db 28, SLASH
-	db 35, FLAMETHROWER
-	db 42, FIRE_SPIN
+	db 35, FIRE_SPIN
+	db 42, FLAMETHROWER
 	db 0
 
 SquirtleEvosMoves:
@@ -2008,8 +2007,8 @@ SquirtleEvosMoves:
 ; Learnset
 	db 8, BUBBLE
 	db 15, WATER_GUN
-	db 22, BITE
-	db 28, WITHDRAW
+	db 22, WITHDRAW
+	db 28, BITE
 	db 35, SKULL_BASH
 	db 42, HYDRO_PUMP
 	db 0
@@ -2023,8 +2022,8 @@ CharmeleonEvosMoves:
 	db 15, LEER
 	db 24, RAGE
 	db 31, SLASH
-	db 39, FLAMETHROWER
-	db 47, FIRE_SPIN
+	db 39, FIRE_SPIN
+	db 47, FLAMETHROWER
 	db 0
 
 WartortleEvosMoves:
@@ -2034,8 +2033,8 @@ WartortleEvosMoves:
 ; Learnset
 	db 8, BUBBLE
 	db 15, WATER_GUN
-	db 24, BITE
-	db 31, WITHDRAW
+	db 24, WITHDRAW
+	db 31, BITE
 	db 39, SKULL_BASH
 	db 47, HYDRO_PUMP
 	db 0
@@ -2048,8 +2047,9 @@ CharizardEvosMoves:
 	db 15, LEER
 	db 24, RAGE
 	db 31, SLASH
-	db 42, FLAMETHROWER
-	db 52, FIRE_SPIN
+	db 36, WING_ATTACK
+	db 42, FIRE_SPIN
+	db 52, FLAMETHROWER
 	db 0
 
 MissingNoB5EvosMoves:
