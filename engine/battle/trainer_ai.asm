@@ -700,10 +700,15 @@ AIBattleUseItemText:
 ; === sezione move-choice sopra): essendo qui, la loro logica puo' crescere senza spostare la
 ; === fonte dati di MissingNo. Codice INVARIATO rispetto agli originali (solo spostato).
 AIMoveChoiceModification1:
-; discourages moves that cause no damage but only a status ailment if player's mon already has one
-	ld a, [wBattleMonStatus]
-	and a
-	ret z ; return if no status ailment on player's mon
+; discourages moves that would just fail on the player's mon, and encourages Dream Eater when it works:
+; - sleep/poison/paralysis moves if it already has a non-volatile status
+;   (those are mutually exclusive, so any status blocks all of them)
+; - confusion moves if it is already confused (confusion is volatile and can
+;   coexist with a non-volatile status, so it is checked on its own bit)
+; - Disable if one of its moves is already disabled
+; - Reflect, Light Screen, Mist and Focus Energy if their effect is already up on the enemy side
+; - Dream Eater unless it is asleep, and slightly encourages it when it is
+; each check mirrors the condition that makes the move fail in its effect code.
 	ld hl, wBuffer - 1 ; temp move selection array (-1 byte offset)
 	ld de, wEnemyMonMoves ; enemy moves
 	ld b, NUM_MOVES + 1
@@ -716,6 +721,56 @@ AIMoveChoiceModification1:
 	ret z ; no more moves in move set
 	inc de
 	call ReadMove
+	ld a, [wEnemyMoveEffect]
+	cp DREAM_EATER_EFFECT
+	jr nz, .notDreamEater
+	ld a, [wBattleMonStatus]
+	and SLP ; is the player's mon asleep?
+	jr z, .heavilyDiscourage ; no: Dream Eater would fail
+	dec [hl] ; yes: slightly encourage it
+	jr .nextMove
+.notDreamEater
+	cp CONFUSION_EFFECT ; Supersonic, Confuse Ray
+	jr nz, .notConfusion
+	ld a, [wPlayerBattleStatus1]
+	bit CONFUSED, a ; is the player's mon already confused?
+	jr .discourageIfActive
+.notConfusion
+	cp DISABLE_EFFECT
+	jr nz, .notDisable
+	ld a, [wPlayerDisabledMove]
+	and a ; does the player's mon already have a move disabled?
+	jr .discourageIfActive
+.notDisable
+; Reflect, Light Screen, Mist and Focus Energy act on the side of the user (here the enemy)
+; and fail while their effect is up. It drops when the enemy mon is switched out or Haze is
+; used, so testing the bit, not a once-per-battle rule, is right. c = the effect bit mask.
+	ld c, 1 << HAS_REFLECT_UP
+	cp REFLECT_EFFECT
+	jr z, .enemyBattleStatus3
+	ld c, 1 << HAS_LIGHT_SCREEN_UP
+	cp LIGHT_SCREEN_EFFECT
+	jr z, .enemyBattleStatus3
+	ld c, 1 << PROTECTED_BY_MIST
+	cp MIST_EFFECT
+	jr z, .enemyBattleStatus2
+	ld c, 1 << GETTING_PUMPED
+	cp FOCUS_ENERGY_EFFECT
+	jr nz, .notSelfEffect
+.enemyBattleStatus2
+	ld a, [wEnemyBattleStatus2]
+	jr .checkActive
+.enemyBattleStatus3
+	ld a, [wEnemyBattleStatus3]
+.checkActive
+	and c ; is the effect already up?
+.discourageIfActive
+	jr nz, .heavilyDiscourage ; yes: the move would fail
+	jr .nextMove
+.notSelfEffect
+	ld a, [wBattleMonStatus]
+	and a
+	jr z, .nextMove ; no status ailment on player's mon
 	ld a, [wEnemyMovePower]
 	and a
 	jr nz, .nextMove
@@ -730,6 +785,7 @@ AIMoveChoiceModification1:
 	pop de
 	pop hl
 	jr nc, .nextMove
+.heavilyDiscourage
 	ld a, [hl]
 	add $5 ; heavily discourage move
 	ld [hl], a
