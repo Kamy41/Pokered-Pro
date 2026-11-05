@@ -293,6 +293,8 @@ GustAnim:
 
 WingAttackAnim:
 	db $46,$10,$04
+	db SE_DELAY_ANIMATION_6, $FF
+	db $46,$FF,$04
 	db $FF
 
 WhirlwindAnim:
@@ -643,7 +645,7 @@ SleepPowderAnim:
 
 PedalDanceAnim:
 	db SE_LIGHT_SCREEN_PALETTE, $4F
-	db SE_PETALS_FALLING, $FF
+	db SE_PETALS_FALLING, $4F
 	db SE_RESET_SCREEN_PALETTE, $FF
 	db $FF
 
@@ -1150,7 +1152,7 @@ MirrorCoatAnim:
 	db $46,$FF,$33
 	db SE_DARK_SCREEN_FLASH, $FF
 	db SE_DARK_SCREEN_FLASH, $FF
-	db $46,$14,$04
+	db $46,$04,$04
 	db SE_RESET_SCREEN_PALETTE, $FF
 	db $FF
 
