@@ -645,7 +645,7 @@ SleepPowderAnim:
 
 PedalDanceAnim:
 	db SE_LIGHT_SCREEN_PALETTE, $4F
-	db SE_PETALS_FALLING, $4F
+	db SE_PETALS_FALLING, $FF
 	db SE_RESET_SCREEN_PALETTE, $FF
 	db $FF
 
@@ -654,9 +654,7 @@ StringShotAnim:
 	db $FF
 
 DragonRageAnim:
-	db SE_DARK_SCREEN_FLASH, $FF
 	db $46,$51,$1F
-	db SE_DARK_SCREEN_FLASH, $FF
 	db $46,$FF,$0C
 	db $46,$FF,$0D
 	db $46,$FF,$0E
@@ -813,7 +811,7 @@ SmokeScreenAnim:
 	db $04,$FF,$0A
 	db SE_DARKEN_MON_PALETTE, $FF
 	db SE_DELAY_ANIMATION_10, $FF
-	db SE_DELAY_ANIMATION_6, $FF
+	db SE_DELAY_ANIMATION_10, $FF
 	db SE_DARK_SCREEN_PALETTE, $FF
 	db SE_DELAY_ANIMATION_10, $FF
 	db SE_DELAY_ANIMATION_10, $FF
