@@ -21,7 +21,7 @@ db 5 ; growth rate
 	tmlearn 2,4,6
 	tmlearn 9,10,15
 	tmlearn 20,24
-	tmlearn 25,31,32
+	tmlearn 25,32
 	tmlearn 33,34,39
 	tmlearn 43,44,45
 	tmlearn 50,52,55
