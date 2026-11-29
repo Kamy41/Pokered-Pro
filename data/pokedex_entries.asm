@@ -385,7 +385,7 @@ StaryuDexEntry:
 	db "@"
 
 BlastoiseDexEntry:
-	db "SHELLFISH@"
+	db "TORTOISE@"
 	db 5,3
 	dw 1890
 	TX_FAR _BlastoiseDexEntry
@@ -735,14 +735,14 @@ SeadraDexEntry:
 	db "@"
 
 SandshrewDexEntry:
-	db "MOUSE@"
+	db "PANGOLIN@"
 	db 2,0
 	dw 260
 	TX_FAR _SandshrewDexEntry
 	db "@"
 
 SandslashDexEntry:
-	db "MOUSE@"
+	db "PANGOLIN@"
 	db 3,3
 	dw 650
 	TX_FAR _SandslashDexEntry
