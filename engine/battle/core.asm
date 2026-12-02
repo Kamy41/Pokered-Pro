@@ -4065,10 +4065,15 @@ PrintMoveFailureText:
 	ld a, [de]
 	cp JUMP_KICK_EFFECT
 	ret nz
-	; if you get here, the mon used jump kick or hi jump kick and missed
-	ld hl, wDamage ; since the move missed, wDamage will always contain 0 at this point.
-	                ; Thus, recoil damage will always be equal to 1
-	                ; even if it was intended to be potential damage/8.
+	; if you get here, the mon used jump kick or hi jump kick and missed.
+	; the crash damage is 1/8 of the user's max HP (at least 1). Vanilla used 1/8 of
+	; wDamage, but MoveHitTest zeroes wDamage on a miss, so it always crashed for 1 HP.
+	ld hl, wBattleMonMaxHP
+	ld a, [H_WHOSETURN]
+	and a
+	jr z, .gotMaxHP
+	ld hl, wEnemyMonMaxHP
+.gotMaxHP
 	ld a, [hli]
 	ld b, [hl]
 	srl a
@@ -4077,7 +4082,7 @@ PrintMoveFailureText:
 	rr b
 	srl a
 	rr b
-	;ld hl, wDamage+1
+	ld hl, wDamage + 1
 	ld [hl], b
 	dec hl
 	ld [hli], a
